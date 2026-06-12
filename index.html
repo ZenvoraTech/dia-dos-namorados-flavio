@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <title>Feliz Dia Dos Namorados</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rosa: #ff0000fd;
+      --vermelho: #ff0000;
+      --branco: #fff;
+      --cinza-claro: #f2f2f2;
+      --texto: #333;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--texto);
+      background: url('Imagens/Background.jpg') no-repeat center center fixed;
+      background-size: cover;
+      overflow-x: hidden;
+    }
+
+    header {
+      background-color: rgba(255, 0, 0, 0.85);
+      padding: 40px 20px;
+      text-align: center;
+      color: white;
+      font-family: 'Great Vibes', cursive;
+      font-size: 2.8em;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+
+    h1, h2 {
+      text-align: center;
+      color: white;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+      margin: 20px 10px;
+    }
+
+    h1 {
+      font-size: 2.2em;
+    }
+
+    h2 {
+      font-size: 1.3em;
+    }
+
+    .carousel-container {
+      position: relative;
+      width: 100%;
+      max-width: 350px;
+      margin: 40px auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+      aspect-ratio: 3 / 4;
+    }
+
+    .carousel-track {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+    }
+
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .carousel-container button {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(0,0,0,0.4);
+      color: white;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      padding: 12px;
+      border-radius: 50%;
+      z-index: 10;
+    }
+
+    .carousel-container button.prev {
+      left: 10px;
+    }
+
+    .carousel-container button.next {
+      right: 10px;
+    }
+
+    .message {
+      background-color: rgba(247, 247, 247, 0.60);
+      color: #111;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      font-weight: bold;
+      padding: 40px 20px;
+      margin: 40px auto;
+      max-width: 800px;
+      border-radius: 20px;
+      text-align: center;
+      font-size: 1.2em;
+      line-height: 1.6;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .message h3 {
+      margin-top: 30px;
+      font-size: 1.6em;
+      color: var(--vermelho);
+    }
+
+    #counter {
+      font-weight: bold;
+      font-size: 1.5em;
+      color: #000000;
+      margin: 10px 0;
+    }
+
+    #musicBtn {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: var(--vermelho);
+      color: white;
+      border: none;
+      padding: 15px 20px;
+      font-size: 0.9em;
+      border-radius: 30px;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.3);
+      transition: all 0.3s ease;
+      z-index: 999;
+    }
+
+    #musicBtn:hover {
+      background: #ff0404;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      background-color: rgba(255, 0, 0, 0.85);
+      color: #ffffff;
+      font-size: 1em;
+    }
+
+    footer h6 {
+      margin-top: 10px;
+      font-size: 0.9em;
+    }
+
+    @media screen and (max-width: 400px) {
+      .carousel-container {
+        max-width: 90vw;
+        aspect-ratio: 3 / 4;
+      }
+
+      #musicBtn {
+        font-size: 0.8em;
+        padding: 10px 15px;
+      }
+    }
+
+    .custom-counter {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin: 30px 0;
+    }
+
+    .time-block {
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .time-block .number {
+      font-size: 2.5em;
+      color: #b40000;
+    }
+
+    .time-block .label {
+      font-size: 0.7em;
+      letter-spacing: 0.5px;
+      margin-top: 5px;
+      color: #000;
+    }
+  </style>
+</head>
+<body>
+  <audio id="musica" loop>
+    <source src="Imagens/Afrodite - Delacruz e IZA (LETRA) _ Shanoba(MP3_160K).mp3" type="audio/mpeg">
+    Seu navegador não suporta áudio.
+  </audio>
+
+  <button id="musicBtn">▶ Ouvir música</button>
+
+  <header>Flávio e Laryssa</header>
+  <h1>Feliz Dias Dos Namorados!</h1>
+  <h2>Celebrando cada segundo ao seu lado</h2>
+
+  <div class="carousel-container">
+    <div class="carousel-track">
+      <div class="carousel-slide"><img src="Imagens/1.jpeg" alt="Foto 1"></div>
+      <div class="carousel-slide"><img src="Imagens/2.jpeg" alt="Foto 2"></div>
+      <div class="carousel-slide"><img src="Imagens/3.jpeg" alt="Foto 3"></div>
+      <div class="carousel-slide"><img src="Imagens/4.jpeg" alt="Foto 4"></div>
+      <div class="carousel-slide"><img src="Imagens/5.jpeg" alt="Foto 5"></div>
+    </div>
+    <button class="prev">&#10094;</button>
+    <button class="next">&#10095;</button>
+  </div>
+
+  <section class="message">
+    <p>Meu amor!<br><br>
+    Esse é apenas um pequeno mimo, mas cheio de significado. Ele me lembra alguns dos momentos mais especiais que vivemos juntos e de tudo o que construímos até aqui.<br><br>
+
+    Agora que estamos casados, quero que ele também represente todos os momentos incríveis que ainda vamos viver e guardar para sempre em nossas memórias.<br><br>
+
+    Te amo mais do que as palavras podem dizer, meu bebê.<br><br>
+
+    Eu te amo demais minha vida ❤
+    </p>
+    <h3>Estamos juntos há:</h3>
+    <div id="counter" class="custom-counter">
+      <div class="time-block"><div class="number" id="counter-years">0</div><div class="label">Anos</div></div>
+      <div class="time-block"><div class="number" id="counter-days">000</div><div class="label">Dias</div></div>
+      <div class="time-block"><div class="number" id="counter-hours">00</div><div class="label">Horas</div></div>
+      <div class="time-block"><div class="number" id="counter-minutes">00</div><div class="label">Minutos</div></div>
+      <div class="time-block"><div class="number" id="counter-seconds">00</div><div class="label">Segundos</div></div>
+    </div>
+    <p><br>Cada segundo com você é um presente.</p>
+  </section>
+
+  <footer>
+    <p>Com amor eterno, Flávio ❤️</p>
+    <h6>Desenvolvido para você com amor e carinho ❤️</h6> <br><br>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const track = document.querySelector('.carousel-track');
+      const slides = Array.from(track.children);
+      const prevButton = document.querySelector('.prev');
+      const nextButton = document.querySelector('.next');
+      let currentIndex = 0;
+
+      function updateCarousel() {
+        const slideWidth = slides[0].getBoundingClientRect().width;
+        track.style.transform = `translateX(-${slideWidth * currentIndex}px)`;
+      }
+
+      prevButton.addEventListener('click', () => {
+        currentIndex = (currentIndex === 0) ? slides.length - 1 : currentIndex - 1;
+        updateCarousel();
+      });
+
+      nextButton.addEventListener('click', () => {
+        currentIndex = (currentIndex === slides.length - 1) ? 0 : currentIndex + 1;
+        updateCarousel();
+      });
+
+      window.addEventListener('resize', updateCarousel);
+      updateCarousel();
+
+      const startDate = new Date('2022-03-05T00:00:00');
+
+      function updateCounter() {
+        const now = new Date();
+        let diff = now - startDate;
+
+        const years = Math.floor(diff / (1000 * 60 * 60 * 24 * 365.25));
+        diff -= years * (1000 * 60 * 60 * 24 * 365.25);
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        diff -= days * (1000 * 60 * 60 * 24);
+
+        const hours = Math.floor(diff / (1000 * 60 * 60));
+        diff -= hours * (1000 * 60 * 60);
+
+        const minutes = Math.floor(diff / (1000 * 60));
+        const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById('counter-years').textContent = years;
+        document.getElementById('counter-days').textContent = days.toString().padStart(3, '0');
+        document.getElementById('counter-hours').textContent = hours.toString().padStart(2, '0');
+        document.getElementById('counter-minutes').textContent = minutes.toString().padStart(2, '0');
+        document.getElementById('counter-seconds').textContent = seconds.toString().padStart(2, '0');
+      }
+
+      setInterval(updateCounter, 1000);
+      updateCounter();
+
+      const musicBtn = document.getElementById('musicBtn');
+      const musica = document.getElementById('musica');
+
+      musicBtn.addEventListener('click', () => {
+        if (musica.paused) {
+          musica.play();
+          musicBtn.textContent = '⏸ Pausar música';
+        } else {
+          musica.pause();
+          musicBtn.textContent = '▶ Ouvir música';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
